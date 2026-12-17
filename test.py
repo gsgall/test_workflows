@@ -9,7 +9,7 @@ cmd = [
     "gh",
     "pr",
     "view",
-    f"{event}",
+    f"{event["number"]}",
     #    "--repo",
     #    "idaholab/moose",
     "--json",
