@@ -1,6 +1,7 @@
 import json
 import os
 import subprocess
+import sys
 
 with open(os.environ["GITHUB_EVENT_PATH"]) as f:
     event = json.load(f)
@@ -18,12 +19,18 @@ cmd = [
     ".commits[] | .authors[].login",
 ]
 
-result = subprocess.run(
-    cmd,
-    capture_output=True,
-    check=True,
-    text=True,
-)
+try:
+    result = subprocess.run(
+        cmd,
+        capture_output=True,
+        check=True,
+        text=True,
+    )
+
+except Exception as e:
+    print(e)
+    sys.exit(1)
+
 
 print(result.stdout)
 print(result.stderr)
