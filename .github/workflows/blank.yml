@@ -22,4 +22,6 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Run the script
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 gh-action-scripts/test.py
