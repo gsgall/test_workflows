@@ -9,11 +9,13 @@ cmd = [
     "gh",
     "pr",
     "view",
-    "34738",
+    f"{event}",
+    #    "--repo",
+    #    "idaholab/moose",
     "--json",
     "commits",
     "--jq",
-    "'.commits[] | .authors[].login'",
+    ".commits[] | .authors[].login",
 ]
 
 result = subprocess.run(
@@ -24,3 +26,4 @@ result = subprocess.run(
 )
 
 print(result.stdout)
+print(result.stderr)
